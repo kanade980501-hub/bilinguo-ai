@@ -1,0 +1,21 @@
+{
+  "expo": {
+    "name": "Lingua Local",
+    "slug": "bilingual-ai-tutor",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "dev.lingualocal.tutor"
+    },
+    "android": {
+      "package": "dev.lingualocal.tutor",
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    }
+  }
+}

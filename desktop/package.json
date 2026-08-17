@@ -1,0 +1,50 @@
+{
+  "name": "lingua-local-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "author": "Lingua Local",
+  "description": "Desktop shell for the local-first bilingual English tutor",
+  "main": "main.cjs",
+  "scripts": {
+    "build:web": "EXPO_PUBLIC_API_URL=http://127.0.0.1:8765/api/v1 npm --prefix ../frontend run export:web",
+    "build:backend": "../.venv/bin/pyinstaller --noconfirm --clean --onefile --name lingua-local-api --paths ../backend --hidden-import aiosqlite --hidden-import sqlalchemy.dialects.sqlite.aiosqlite --distpath build/backend --workpath .build/pyinstaller --specpath .build ../backend/run_desktop.py",
+    "dev": "npm run build:web && electron .",
+    "sign:mac": "codesign --force --deep --sign - \"dist/mac-arm64/Lingua Local.app\"",
+    "build:mac": "npm run build:web && npm run build:backend && electron-builder --mac dir --arm64 && npm run sign:mac"
+  },
+  "devDependencies": {
+    "electron": "43.3.0",
+    "electron-builder": "26.15.3"
+  },
+  "build": {
+    "appId": "dev.lingualocal.desktop",
+    "productName": "Lingua Local",
+    "asar": true,
+    "npmRebuild": false,
+    "files": [
+      "main.cjs",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../frontend/dist",
+        "to": "web"
+      },
+      {
+        "from": "build/backend/lingua-local-api",
+        "to": "backend/lingua-local-api"
+      }
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "mac": {
+      "category": "public.app-category.education",
+      "hardenedRuntime": false,
+      "identity": null,
+      "target": [
+        "dir"
+      ]
+    }
+  }
+}
